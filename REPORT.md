@@ -119,7 +119,6 @@ Preuves visuelles DevTools archivées dans `livrables/TP4-5-6/Capture_ecran/` :
 - **Notifications temps réel :** l'ajout d'une connexion WebSocket / SSE permettrait de notifier instantanément la réception d'une demande d'ami ou la modification d'une liste collaborative.
 - **5 failles connues** dans les outils de développement (`vite`, `@vitest/mocker`) : elles ne sont pas livrées, mais il faudra mettre à jour Vitest.
 - **Pas de tests E2E navigateur automatisés** (type Playwright) : les parcours complets ont été vérifiés manuellement et via des tests d'intégration HTTP isolés.
-- **`README.md` mentionne un `backend/.env.example`** qui n'existe pas : le contenu attendu est décrit au point 6.
 
 ## 10. Répartition et utilisation de l'IA
 
