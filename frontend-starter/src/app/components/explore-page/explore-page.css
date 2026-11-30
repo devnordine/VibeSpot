@@ -10,16 +10,18 @@
   min-width: 0;
 }
 
+
 .explore-map {
   position: sticky;
   top: 5.5rem;
-  height: calc(100vh - 7rem);
+  height: calc(100vh - 9rem);
   min-height: 420px;
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-md);
   background: #e8efec;
 }
+
 
 .feed-head h1 {
   margin: 0;

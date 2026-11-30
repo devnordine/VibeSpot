@@ -72,6 +72,7 @@ export const AFFLUENCE_LABELS: Record<Affluence, string> = {
 };
 
 export type Affluence = 'faible' | 'moderee' | 'elevee' | 'inconnue';
+export type ReviewAffluence = Exclude<Affluence, 'inconnue'>;
 
 /** Tris supportés par `GET /api/spots?sort=`. */
 export type SpotSort = 'recent' | 'popular' | 'rating';
@@ -89,6 +90,7 @@ export interface SpotPhoto {
   createdAt: string;
 }
 
+
 export interface Review {
   id: string;
   userId: string;
@@ -96,8 +98,10 @@ export interface Review {
   rating: number;
   comment: string;
   moodExperienced: string;
+  affluenceExperienced?: ReviewAffluence | '';
   createdAt: string;
 }
+
 
 export interface Spot {
   id: string;
@@ -122,7 +126,7 @@ export interface Spot {
   ratingCount: number;
   favoritesCount: number;
   affluence: Affluence;
-  ambianceScore: number;
+  ambianceScore: number | null;
   tags: string[];
   reviews: Review[];
   createdAt: string;
@@ -142,11 +146,15 @@ export interface FavoriteToggle {
 }
 
 /** Corps de `POST /api/spots/:id/reviews`. */
+
+/** Corps de `POST /api/spots/:id/reviews`. */
 export interface ReviewPayload {
   rating: number;
   comment?: string;
   moodExperienced?: Mood | '';
+  affluenceExperienced?: ReviewAffluence | '';
 }
+
 
 /**
  * Filtres de recherche côté UI.

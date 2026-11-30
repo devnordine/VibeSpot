@@ -11,6 +11,7 @@ import { Track } from "./models/Track.js";
 import { Spot } from "./models/Spot.js";
 import { CustomList } from "./models/CustomList.js";
 import mongoose from "mongoose";
+import { AFFLUENCE_LEVELS } from "./utils/review-indicators.js";
 
 // Les fichiers médias (photos des spots, fichiers audio) restent sur le disque.
 const UPLOADS = path.resolve("data/uploads");
@@ -955,7 +956,7 @@ export function createApp() {
    */
   app.post("/api/spots/:id/reviews", auth, async (req, res, next) => {
     try {
-      const { rating, comment, moodExperienced } = req.body || {};
+      const { rating, comment, moodExperienced= "", affluenceExperienced = "" } = req.body || {};
       const numRating = Number(rating);
 
       if (!numRating || numRating < 1 || numRating > 5) {
@@ -971,14 +972,24 @@ export function createApp() {
         return res.status(404).json({ message: "Spot introuvable" });
       }
 
+      if (
+  affluenceExperienced !== "" &&
+  !AFFLUENCE_LEVELS.includes(affluenceExperienced)
+) {
+  return res.status(400).json({
+    message: "Affluence ressentie invalide"
+  });
+}
+
       // Ajouter l'avis
       spot.reviews.push({
-        user: user._id,
-        userName: user.name,
-        rating: numRating,
-        comment: comment || "",
-        moodExperienced: moodExperienced || "",
-      });
+  user: user._id,
+  userName: user.name,
+  rating: numRating,
+  comment: comment || "",
+  moodExperienced,
+  affluenceExperienced,
+});
 
       // Recalcul de la moyenne
       const totalRatings = spot.reviews.reduce((acc, r) => acc + r.rating, 0);

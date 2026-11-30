@@ -115,7 +115,7 @@ Preuves visuelles DevTools archivées dans `livrables/TP4-5-6/Capture_ecran/` :
 ## 9. Limites et pistes
 
 - **Recherche par rayon :** `$geoWithin` ne trie pas par distance. Un tri du plus proche au plus loin demanderait un pipeline `$geoNear`.
-- **Score d'ambiance et affluence :** les champs existent mais ne sont pas encore calculés à partir des avis.
+- **Score d'ambiance et affluence :** les indicateurs sont désormais calculés dynamiquement à partir des avis des utilisateurs. L'affluence constitue une estimation collaborative et non une mesure de fréquentation en temps réel.
 - **Notifications temps réel :** l'ajout d'une connexion WebSocket / SSE permettrait de notifier instantanément la réception d'une demande d'ami ou la modification d'une liste collaborative.
 - **5 failles connues** dans les outils de développement (`vite`, `@vitest/mocker`) : elles ne sont pas livrées, mais il faudra mettre à jour Vitest.
 - **Pas de tests E2E navigateur automatisés** (type Playwright) : les parcours complets ont été vérifiés manuellement et via des tests d'intégration HTTP isolés.

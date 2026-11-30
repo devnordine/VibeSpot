@@ -107,9 +107,11 @@
 
 .friend-chip {
   padding: 0.35rem 0.75rem;
+  color: #75b88f;
   border-radius: 999px;
   border: 1px solid var(--border, #cbd5e1);
   background: var(--bg, #f8fafc);
+  background-color: #ffffff;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;

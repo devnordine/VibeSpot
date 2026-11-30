@@ -1,5 +1,16 @@
 # VibeSpot - Découverte et partage collaboratif de lieux par ambiance
 
+## Démonstration vidéo
+
+👉 **[Voir la vidéo de démonstration complète de VibeSpot (7 min 38)](https://youtu.be/CG02wX9GJSo)**
+
+## Points originaux du projet
+
+- **Recherche par humeur (« Vibe ») & géospatiale :** Filtrage combiné par ambiance émotionnelle, budget, affluence et rayon kilométrique (`$nearSphere` MongoDB `2dsphere` + carte interactive Leaflet).
+- **Contrôle d'accès granulaire (ACL) & révocation en cascade :** Gestion fine des visibilités (`PUBLIC`, `FRIENDS`, `PRIVATE` par liste blanche d'amis) avec révocation immédiate par spot et purge automatique en cascade lors du retrait d'un ami.
+- **Carnets d'adresses collaboratifs Drag & Drop :** Listes partagées multi-utilisateurs avec réordonnancement fluide des étapes via `@angular/cdk/drag-drop` et persistance d'ordre côté API.
+- **Architecture réactive full-stack :** Frontend Angular 22 (composants standalone et Signals) couplé à une API REST Express/Mongoose sécurisée par JWT et couverte par des tests automatisés (Vitest + `node:test`).
+
 **VibeSpot** est une application web full-stack (Angular 22 · Node.js / Express · MongoDB Atlas) permettant de découvrir, cartographier, noter et partager des lieux selon son humeur (*travail, calme, festif, gourmand, sportif, photo, romantique, nature*), tout en gérant ses cercles d'amis, des accès privés sécurisés (ACL) et des listes collaboratives réordonnables par glisser-déposer.
 
 **Binôme :**
@@ -7,6 +18,7 @@
 - **BRAHMIA Noureddine (Partie B) :** Graphe social (amis et invitations), contrôle d'accès granulaire (`PUBLIC` / `FRIENDS` / `PRIVATE`), révocation immédiate et en cascade, fil d'activité, listes collaboratives Drag & Drop (`@angular/cdk`) et profil/badges.
 
 ---
+
 
 ## Prérequis
 

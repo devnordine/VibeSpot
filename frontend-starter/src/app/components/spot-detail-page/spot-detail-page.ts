@@ -21,6 +21,7 @@ import { directionsUrl } from '../../shared/utils/directions';
 import { SpotMapComponent } from '../spot-map/spot-map';
 import { validatePhoto } from '../spot-form-modal/spot-form-modal';
 import { SharePanelComponent } from '../share-panel/share-panel';
+import { ReviewAffluence } from '../../shared/models/spot.model';
 
 /** Niveau de la jauge d'affluence (0 = inconnue). */
 const AFFLUENCE_LEVEL = { inconnue: 0, faible: 1, moderee: 2, elevee: 3 } as const;
@@ -110,6 +111,7 @@ export class SpotDetailPageComponent {
     rating: [0, [Validators.min(1), Validators.max(5)]],
     comment: ['', Validators.maxLength(500)],
     moodExperienced: this.fb.nonNullable.control<Mood | ''>(''),
+    affluenceExperienced: this.fb.nonNullable.control<ReviewAffluence | ''>(''),
   });
   protected readonly reviewSubmitting = signal(false);
   protected readonly deletingReviewId = signal<string | null>(null);
@@ -202,25 +204,40 @@ export class SpotDetailPageComponent {
     this.reviewForm.controls.rating.setValue(value);
   }
 
-  protected submitReview(): void {
-    const s = this.spot();
-    if (!s || this.reviewSubmitting() || this.reviewForm.invalid) return;
-    const { rating, comment, moodExperienced } = this.reviewForm.getRawValue();
+ 
+protected submitReview(): void {
+  const s = this.spot();
 
-    this.reviewSubmitting.set(true);
-    this.spotService.addReview(s.id, { rating, comment: comment.trim(), moodExperienced }).subscribe({
-      next: (updated) => {
-        this.spot.set(updated);
-        this.reviewForm.reset();
-        this.reviewSubmitting.set(false);
-        this.showNotice('success', 'Merci, votre avis a été publié.');
-      },
-      error: (err: unknown) => {
-        this.reviewSubmitting.set(false);
-        this.showNotice('error', SpotService.errorMessage(err));
-      },
-    });
-  }
+  if (!s || this.reviewSubmitting() || this.reviewForm.invalid) return;
+
+  const {
+    rating,
+    comment,
+    moodExperienced,
+    affluenceExperienced
+  } = this.reviewForm.getRawValue();
+
+  this.reviewSubmitting.set(true);
+
+  this.spotService.addReview(s.id, {
+    rating,
+    comment: comment.trim(),
+    moodExperienced,
+    affluenceExperienced
+  }).subscribe({
+    next: (updated) => {
+      this.spot.set(updated);
+      this.reviewForm.reset();
+      this.reviewSubmitting.set(false);
+      this.showNotice('success', 'Merci, votre avis a été publié.');
+    },
+    error: (err: unknown) => {
+      this.reviewSubmitting.set(false);
+      this.showNotice('error', SpotService.errorMessage(err));
+    },
+  });
+}
+
 
   protected deleteReview(review: Review): void {
     const s = this.spot();

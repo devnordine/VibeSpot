@@ -414,11 +414,13 @@
 
 .review-foot {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
 }
 
 .review-foot select {
-  flex: 1;
+  flex: 1 1 200px;
+  min-width: 0;
 }
 
 .rating-input {

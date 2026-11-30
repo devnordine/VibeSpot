@@ -12,7 +12,7 @@ import {
 } from '../models/spot.model';
 
 const API = '/api/spots';
-const DEFAULT_LIMIT = 12;
+const DEFAULT_LIMIT = 6;
 
 /**
  * Service central du domaine Spot.

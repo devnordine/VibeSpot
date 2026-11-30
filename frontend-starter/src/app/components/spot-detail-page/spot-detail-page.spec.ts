@@ -128,7 +128,12 @@ describe('SpotDetailPageComponent', () => {
     expect(submit().disabled).toBe(false);
 
     submit().click();
-    expect(spotService.addReview).toHaveBeenCalledWith('s1', { rating: 4, comment: '', moodExperienced: '' });
+    expect(spotService.addReview).toHaveBeenCalledWith('s1', {
+  rating: 4,
+  comment: '',
+  moodExperienced: '',
+  affluenceExperienced: ''
+});
   });
 
   it('n’affiche « Supprimer » que sur mes propres avis', async () => {

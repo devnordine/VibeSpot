@@ -1,12 +1,30 @@
 <section class="card">
+
+  <div class="login-brand">
+    <img
+      src="images/vibespot-logo.png"
+      alt="Logo VibeSpot"
+      class="login-logo"
+    />
+  </div>
+
   <h1>Connexion</h1>
+
+  <p class="login-subtitle">
+    Retrouve les lieux qui correspondent à ton humeur.
+  </p>
+
   <form [formGroup]="form" (ngSubmit)="submit()">
-    <label>Email<input type="email" formControlName="email" /></label>
-    <label>Mot de passe<input type="password" formControlName="password" /></label>
+   <label>Email<input type="email" formControlName="email" placeholder="votre@email.com" /></label>
+    <label>Mot de passe<input type="password" formControlName="password" placeholder="Votre mot de passe" /></label>
+
     <button type="submit">Se connecter</button>
   </form>
+
   @if (error()) {
     <p class="error">{{ error() }}</p>
   }
+
   <p><a routerLink="/register">Créer un compte</a></p>
+
 </section>
