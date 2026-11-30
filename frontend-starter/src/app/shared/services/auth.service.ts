@@ -4,12 +4,14 @@ import { tap } from 'rxjs';
 import { AuthResponse } from '../models/auth-response.model';
 import { User } from '../models/user.model';
 
+const TOKEN_KEY = 'gpc_token';
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
 
   readonly currentUser = signal<User | null>(null);
-  readonly token = signal<string | null>(localStorage.getItem('gpc_token'));
+  readonly token = signal<string | null>(sessionStorage.getItem(TOKEN_KEY));
 
   /**
    * Recharge le profil si un token existe déjà (rechargement de page).
@@ -19,7 +21,13 @@ export class AuthService {
    */
   restoreSession(): void {
     if (this.token()) {
-      this.profile().subscribe({ error: () => this.logout() });
+      this.profile().subscribe({
+        error: (err) => {
+          if (err?.status === 401 || err?.status === 403) {
+            this.logout();
+          }
+        },
+      });
     }
   }
 
@@ -48,13 +56,13 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem('gpc_token');
+    sessionStorage.removeItem(TOKEN_KEY);
     this.token.set(null);
     this.currentUser.set(null);
   }
 
   private storeAuthentication(response: AuthResponse): void {
-    localStorage.setItem('gpc_token', response.token);
+    sessionStorage.setItem(TOKEN_KEY, response.token);
     this.token.set(response.token);
     this.currentUser.set(response.user);
   }

@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AuthService } from './auth.service';
 
 const memoryStore = new Map<string, string>();
-const mockLocalStorage: Storage = {
+const mocksessionStorage: Storage = {
   get length() {
     return memoryStore.size;
   },
@@ -20,8 +20,8 @@ const mockLocalStorage: Storage = {
   },
 };
 
-Object.defineProperty(globalThis, 'localStorage', {
-  value: mockLocalStorage,
+Object.defineProperty(globalThis, 'sessionStorage', {
+  value: mocksessionStorage,
   configurable: true,
   writable: true,
 });
@@ -30,8 +30,8 @@ describe('AuthService', () => {
   let httpMock: HttpTestingController;
 
   function createService(token: string | null): AuthService {
-    if (token) localStorage.setItem('gpc_token', token);
-    else localStorage.removeItem('gpc_token');
+    if (token) sessionStorage.setItem('gpc_token', token);
+    else sessionStorage.removeItem('gpc_token');
     TestBed.configureTestingModule({ providers: [AuthService, provideHttpClient(), provideHttpClientTesting()] });
     httpMock = TestBed.inject(HttpTestingController);
     return TestBed.inject(AuthService);
@@ -40,7 +40,7 @@ describe('AuthService', () => {
   beforeEach(() => TestBed.resetTestingModule());
   afterEach(() => {
     httpMock?.verify();
-    localStorage.clear();
+    sessionStorage.clear();
   });
 
   it('ne fait aucune requête à la construction (évite la dépendance circulaire avec l’intercepteur)', () => {
@@ -68,7 +68,7 @@ describe('AuthService', () => {
 
     httpMock.expectOne('/api/users/me').flush({ message: 'Token invalide' }, { status: 401, statusText: 'Unauthorized' });
     expect(service.token()).toBeNull();
-    expect(localStorage.getItem('gpc_token')).toBeNull();
+    expect(sessionStorage.getItem('gpc_token')).toBeNull();
   });
 
   it('login() stocke le token et l’utilisateur', () => {
@@ -80,7 +80,7 @@ describe('AuthService', () => {
     req.flush({ token: 'new-jwt', user: { id: 'u1', name: 'Demo', email: 'demo@example.com', createdAt: '' } });
 
     expect(service.token()).toBe('new-jwt');
-    expect(localStorage.getItem('gpc_token')).toBe('new-jwt');
+    expect(sessionStorage.getItem('gpc_token')).toBe('new-jwt');
     expect(service.currentUser()?.id).toBe('u1');
   });
 });
